@@ -8,6 +8,12 @@ export interface Issue {
   gradientFrom: string;
   gradientTo: string;
   coverImage: string;
+  titleEn?: string;
+  seasonEn?: string;
+  summary?: string;
+  summaryEn?: string;
+  purchaseUrl?: string;
+  publishedAt?: string;
 }
 
 export const accentHex: Record<Accent, string> = {
@@ -16,10 +22,15 @@ export const accentHex: Record<Accent, string> = {
   teal: "#1F8C82",
 };
 
-export const latestIssue: Issue = {
+const issue41: Issue = {
   number: 41,
   title: "Une Affaire de Goûts",
-  season: "En kiosque maintenant",
+  season: "Été 2026",
+  seasonEn: "Summer 2026",
+  titleEn: "A Matter of Taste",
+  publishedAt: "2026-07-16",
+  summary: "Le goût comme expression de soi : une invitation à cultiver sa singularité.",
+  summaryEn: "Taste as self-expression: an invitation to cultivate individuality.",
   accent: "signal",
   gradientFrom: "#1A0A12",
   gradientTo: "#E63462",
@@ -27,7 +38,22 @@ export const latestIssue: Issue = {
 };
 
 export const issues: Issue[] = [
-  latestIssue,
+  {
+    number: 42,
+    title: "Le nouveau numéro",
+    titleEn: "The new issue",
+    season: "Décembre 2026",
+    seasonEn: "December 2026",
+    publishedAt: "2026-12-16",
+    accent: "signal",
+    gradientFrom: "#0B0B0E",
+    gradientTo: "#E63462",
+    coverImage: "", // Ajouter la couverture officielle du N°42 dans public/, puis renseigner son chemin.
+    summary: "Le nouveau numéro d'Apollo Magazine est paru. Retrouvez un regard indépendant sur le style et les masculinités contemporaines.",
+    summaryEn: "The new issue of Apollo Magazine is out: an independent perspective on style and contemporary masculinities.",
+    purchaseUrl: "https://www.journaux.fr/produits/presse/Presse-Masculine-59/",
+  },
+  issue41,
   {
     number: 40,
     title: "Pouvoir Doux",
@@ -67,7 +93,7 @@ export const issues: Issue[] = [
   {
     number: 36,
     title: "Le Temps Déborde",
-    season: "Printemps 2024",
+    season: "Hiver 2023–2024",
     accent: "signal",
     gradientFrom: "#241322",
     gradientTo: "#7C5CBF",
@@ -101,6 +127,11 @@ export const issues: Issue[] = [
     coverImage: "/apollo-magazine-numero-33-1-1831x775.webp",
   },
 ];
+
+// Une seule collection : le numéro le plus élevé est toujours en Hero.
+export const publishedIssues = [...issues].sort((a, b) => b.number - a.number);
+export const latestIssue = publishedIssues[0];
+export const archiveIssues = publishedIssues.slice(1);
 
 export interface NavLink {
   label: string;
