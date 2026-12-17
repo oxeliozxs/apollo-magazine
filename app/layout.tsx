@@ -16,7 +16,7 @@ const poppins = Poppins({
   display: "swap",
 });
 
-const siteUrl = "https://apollo-magazine.example.com";
+const siteUrl = "https://apollomagazine.ch";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
