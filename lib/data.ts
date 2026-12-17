@@ -14,6 +14,8 @@ export interface Issue {
   summaryEn?: string;
   purchaseUrl?: string;
   publishedAt?: string;
+  coverReference?: string;
+  coverHighRes?: string;
 }
 
 export const accentHex: Record<Accent, string> = {
@@ -56,7 +58,7 @@ export const issues: Issue[] = [
   issue41,
   {
     number: 40,
-    title: "Pouvoir Doux",
+    title: "Soft Power",
     season: "Hiver 2025—2026",
     accent: "teal",
     gradientFrom: "#123B39",
@@ -65,12 +67,15 @@ export const issues: Issue[] = [
   },
   {
     number: 39,
-    title: "Après, Mieux",
-    season: "Été 2025",
+    title: "C’était mieux après",
+    titleEn: "It Was Better After",
+    season: "Printemps 2025",
+    seasonEn: "Spring 2025",
     accent: "gold",
     gradientFrom: "#3A2C10",
     gradientTo: "#D8A93B",
     coverImage: "/apollo-magazine-numero-39-1-1831x775.webp",
+    coverReference: "https://models.com/work/apollo-magazine-apollo-magazine-39-ss-25-cover-by-pierre-emile-havette",
   },
   {
     number: 38,
@@ -80,6 +85,7 @@ export const issues: Issue[] = [
     gradientFrom: "#0F3634",
     gradientTo: "#3BB8AC",
     coverImage: "/apollo-magazine-numero-38-1-1831x775.webp",
+    coverReference: "https://models.com/work/apollo-magazine-apollo-magazine-38-winter-2024-cover",
   },
   {
     number: 37,
@@ -89,6 +95,7 @@ export const issues: Issue[] = [
     gradientFrom: "#3A0F1C",
     gradientTo: "#E63462",
     coverImage: "/apollo-magazine-numero-37-1831x775.webp",
+    coverReference: "https://models.com/work/apollo-magazine-summer-24-cover",
   },
   {
     number: 36,
@@ -98,10 +105,13 @@ export const issues: Issue[] = [
     gradientFrom: "#241322",
     gradientTo: "#7C5CBF",
     coverImage: "/apollo-magazine-numero-36-1831x775.webp",
+    coverReference: "https://models.com/work/apollo-magazine-cover-by-amlie-ambroise",
+    coverHighRes: "https://i.mdel.net/i/db/2023/11/2104414/2104414-800w.jpg",
   },
   {
     number: 35,
-    title: "Côte à Côte",
+    title: "La Quête",
+    titleEn: "The Quest",
     season: "Été 2023",
     accent: "gold",
     gradientFrom: "#123244",
@@ -110,7 +120,8 @@ export const issues: Issue[] = [
   },
   {
     number: 34,
-    title: "Objets & Lieux",
+    title: "Des objets & des lieux",
+    titleEn: "Objects & Places",
     season: "Topologie — Printemps 2023",
     accent: "signal",
     gradientFrom: "#341808",
@@ -120,7 +131,7 @@ export const issues: Issue[] = [
   {
     number: 33,
     title: "No Diktat",
-    season: "Automne—Hiver 2022",
+    season: "Automne–Hiver 2022–2023",
     accent: "gold",
     gradientFrom: "#2A2A0C",
     gradientTo: "#C9B23A",
