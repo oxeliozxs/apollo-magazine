@@ -89,3 +89,16 @@ body {
 @media(prefers-reduced-motion:reduce) {
  .apollo-cta:hover,.apollo-cta:focus-visible,.apollo-cta:hover svg {transform:none;}
 }
+
+/* Keep narrow screens usable with larger system text and short viewports. */
+@media (max-width: 639px) {
+  header a[href="#top"] { min-width: 0; flex-shrink: 1; }
+  header a[href="#top"] img { max-width: 100%; height: auto; }
+  header nav { max-height: calc(100vh - 5rem); max-height: calc(100dvh - 5rem); overflow-y: auto; }
+  #numero h1, .apollo-stack-card h2, .apollo-dialog h2 { overflow-wrap: anywhere; }
+  .apollo-cta { max-width: 100%; white-space: normal; text-align: center; }
+  .apollo-dialog { max-height: 90dvh; }
+}
+@supports not (aspect-ratio: 1 / 1) {
+  .apollo-cover::before { content: ""; display: block; padding-top: 126.58%; }
+}
