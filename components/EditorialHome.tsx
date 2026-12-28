@@ -8,6 +8,9 @@ import { ArrowDown, ArrowUpRight, Instagram, Menu, X } from "lucide-react";
 import { archiveIssues, latestIssue, type Issue } from "@/lib/data";
 
 type Lang = "fr" | "en";
+// Isolate the crossed keys inside the original 4423 × 355 masthead.
+const keysMask = 'url("/Logo_Appolo-Magazine-Wh.png") -8.099em -0.194em / 19.065em auto no-repeat';
+
 const palette: Record<number, string> = { 42: "#57C7F4", 41: "#E6CF4B", 40: "#78B9CB", 39: "#C89B55", 38: "#7FB9A6", 37: "#D56094", 36: "#B7AE95", 35: "#A8BCC7", 34: "#E874A2", 33: "#C26A64" };
 const englishSeasons: Record<number, string> = { 40: "Winter 2025–2026", 39: "Spring 2025", 38: "Winter 2024", 37: "Summer 2024", 36: "Winter 2023–2024", 35: "Summer 2023", 34: "Spring 2023", 33: "Autumn–Winter 2022–2023" };
 const englishTitles: Record<number, string> = { 40: "Soft Power", 37: "To Love Again", 36: "Time Overflows", 35: "The Quest", 34: "Objects & Places", 33: "No Diktat" };
@@ -102,7 +105,7 @@ export default function EditorialHome({ lang }: { lang: Lang }) {
 
         <div aria-hidden className="flex overflow-hidden border-y border-bone/10 py-3.5 text-[11px] font-bold uppercase tracking-[0.22em] text-bone/35">
           <div className="flex w-max shrink-0 animate-marquee whitespace-nowrap">
-            {Array.from({length:8},(_,i)=><span key={i} className="flex items-center gap-7 pr-7">{t("Parce que l’homme est pluriel","Because men contain multitudes")}<span className="text-gold">✦</span></span>)}
+            {Array.from({length:8},(_,i)=><span key={i} className="flex items-center gap-7 pr-7">{t("Parce que l’homme est pluriel","Because men contain multitudes")}<span className="block h-[1em] w-[1em] shrink-0 bg-gold text-[18px]" style={{ WebkitMask: keysMask, mask: keysMask, clipPath: "polygon(0 0,100% 0,100% 86%,85% 100%,15% 100%,0 86%)" }} /></span>)}
           </div>
         </div>
 
