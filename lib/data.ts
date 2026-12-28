@@ -42,18 +42,18 @@ const issue41: Issue = {
 export const issues: Issue[] = [
   {
     number: 42,
-    title: "Le nouveau numéro",
-    titleEn: "The new issue",
+    title: "Bold",
+    titleEn: "Bold",
     season: "Décembre 2026",
     seasonEn: "December 2026",
     publishedAt: "2026-12-16",
     accent: "signal",
     gradientFrom: "#0B0B0E",
     gradientTo: "#E63462",
-    coverImage: "", // Ajouter la couverture officielle du N°42 dans public/, puis renseigner son chemin.
-    summary: "Le nouveau numéro d'Apollo Magazine est paru. Retrouvez un regard indépendant sur le style et les masculinités contemporaines.",
-    summaryEn: "The new issue of Apollo Magazine is out: an independent perspective on style and contemporary masculinities.",
-    purchaseUrl: "https://www.journaux.fr/produits/presse/Presse-Masculine-59/",
+    coverImage: "/apollo-42.svg",
+    summary: "Louis Peres en couverture. Dans ce numéro, le jeu de l’acteur, les silhouettes de l’hiver et les images de Charles Dollé.",
+    summaryEn: "Louis Peres takes the cover. Inside, a look at his craft, winter silhouettes and the imagery of Charles Dollé.",
+    purchaseUrl: "https://www.journaux.fr/produits/presse/Presse-Masculine-59/Apollo-Magazine--286828",
   },
   issue41,
   {
