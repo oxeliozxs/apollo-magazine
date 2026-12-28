@@ -6,6 +6,6 @@ export default function robots(): MetadataRoute.Robots {
       userAgent: "*",
       allow: "/",
     },
-    sitemap: "https://apollo-magazine.example.com/sitemap.xml",
+    sitemap: "https://apollomagazine.ch/sitemap.xml",
   };
 }
