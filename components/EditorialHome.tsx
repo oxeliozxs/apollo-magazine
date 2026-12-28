@@ -8,7 +8,7 @@ import { ArrowDown, ArrowUpRight, Instagram, Menu, X } from "lucide-react";
 import { archiveIssues, latestIssue, type Issue } from "@/lib/data";
 
 type Lang = "fr" | "en";
-const palette: Record<number, string> = { 42: "#D4C5A5", 41: "#E6CF4B", 40: "#78B9CB", 39: "#C89B55", 38: "#7FB9A6", 37: "#D56094", 36: "#B7AE95", 35: "#A8BCC7", 34: "#E874A2", 33: "#C26A64" };
+const palette: Record<number, string> = { 42: "#57C7F4", 41: "#E6CF4B", 40: "#78B9CB", 39: "#C89B55", 38: "#7FB9A6", 37: "#D56094", 36: "#B7AE95", 35: "#A8BCC7", 34: "#E874A2", 33: "#C26A64" };
 const englishSeasons: Record<number, string> = { 40: "Winter 2025–2026", 39: "Spring 2025", 38: "Winter 2024", 37: "Summer 2024", 36: "Winter 2023–2024", 35: "Summer 2023", 34: "Spring 2023", 33: "Autumn–Winter 2022–2023" };
 const englishTitles: Record<number, string> = { 40: "Soft Power", 37: "To Love Again", 36: "Time Overflows", 35: "The Quest", 34: "Objects & Places", 33: "No Diktat" };
 const theme = (issue: Issue): CSSProperties => ({ "--issue-accent": palette[issue.number] || "#D4C5A5" }) as CSSProperties;
@@ -28,7 +28,7 @@ function Cover({ issue, lang, hero = false }: { issue: Issue; lang: Lang; hero?:
     <div className="apollo-cover relative aspect-[0.79] w-full overflow-hidden">
       {remote ? <Image src={issue.coverHighRes!} alt={alt} fill unoptimized priority={hero} onError={() => setRemoteFailed(true)} className="object-contain" />
       : issue.number === 41 ? <Image src={issue.coverImage} alt={alt} width={732} height={856} unoptimized priority={hero} className="absolute left-[-38%] top-[-41%] h-auto w-[158%] max-w-none" />
-      : <Image src={issue.coverImage} alt={alt} fill unoptimized priority={hero} className="scale-[1.10] object-cover object-center" />}
+      : <Image src={issue.coverImage} alt={alt} fill unoptimized priority={hero} className={issue.number===42?"object-contain":"scale-[1.10] object-cover object-center"} />}
     </div>
   );
 }
@@ -44,6 +44,10 @@ export default function EditorialHome({ lang }: { lang: Lang }) {
   const [selected, setSelected] = useState<Issue | null>(null);
   const dialog = useRef<HTMLDialogElement>(null);
   const instagram = "https://www.instagram.com/apollo_magazine/";
+  const digital = [["PressReader","https://www.pressreader.com/fr/magazines/m/apollo-magazine-switzerland"],["Cafeyn","https://www.cafeyn.co/fr/magazines/apollo-magazine"]];
+  const subscribe = "https://www.a2presse.fr/abonnement-magazine-apollo-magazine.html";
+  const socials = [["YouTube","https://www.youtube.com/@apollo_magazine"],["TikTok","https://www.tiktok.com/@apollo_magazine"],["Pinterest","https://www.pinterest.com/apollomagazine_"],["X","https://x.com/apollo_magazine"],["Linktree","https://linktr.ee/apollo_magazine"]];
+  const links = (items:string[][]) => <div className="mt-4 flex flex-wrap gap-x-5 gap-y-3 text-xs text-bone/80">{items.map(([name,url])=><a key={url} href={url} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 hover:text-bone">{name} ↗</a>)}</div>;
   const nav = [{href:"#numero",label:t("Le numéro","Latest issue")},{href:"#archives",label:t("Archives","Archive")},{href:"#revue",label:t("La revue","The magazine")},{href:"#suivre",label:t("Suivre","Follow")}];
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 26);
@@ -84,9 +88,10 @@ export default function EditorialHome({ lang }: { lang: Lang }) {
               <h1 className="font-display text-[clamp(2.6rem,5.3vw,4.9rem)] leading-[0.99] tracking-tight">N° {latestIssue.number}<span className="mt-2 block text-[clamp(1.7rem,3.8vw,3.4rem)] text-bone/85">{title(latestIssue)}</span></h1>
               <p className="mt-5 max-w-md text-sm leading-relaxed text-bone/75 sm:text-base">{fr?latestIssue.summary:latestIssue.summaryEn}</p>
               <div className="mt-7 flex flex-wrap items-center gap-3">
-                {latestIssue.purchaseUrl&&<a href={latestIssue.purchaseUrl} target="_blank" rel="noopener noreferrer" className="apollo-cta apollo-cta-primary">{t("Trouver le numéro","Find the issue")} <ArrowUpRight size={16}/></a>}
+                {latestIssue.purchaseUrl&&<a href={latestIssue.purchaseUrl} target="_blank" rel="noopener noreferrer" className="apollo-cta apollo-cta-primary">{t("Acheter le magazine","Buy in print")} <ArrowUpRight size={16}/></a>}
                 <a href="#archives" className="apollo-cta">{t("Voir les archives","View archive")} <ArrowDown size={16}/></a>
               </div>
+              {links([[t("S’abonner","Subscribe"),subscribe],...digital])}
             </motion.div>
             <motion.div initial={reduced?false:{opacity:0,y:18}} animate={{opacity:1,y:0}} transition={{duration:.65}} className="order-1 relative mx-auto w-[min(74%,250px)] sm:w-[290px] lg:order-2 lg:w-[min(100%,315px)]">
               <div className="pointer-events-none absolute -inset-x-14 top-[17%] h-[68%] rotate-[-10deg] rounded-[50%] bg-[var(--issue-accent)] opacity-[0.13] blur-2xl"/>
@@ -130,7 +135,7 @@ export default function EditorialHome({ lang }: { lang: Lang }) {
           <div className="mx-auto max-w-6xl px-6 py-16 sm:px-8 lg:px-10 lg:py-20">
             <motion.div {...reveal} className="grid gap-8 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16">
               <div><p className="mb-4 text-xs font-semibold uppercase tracking-widest text-ink/55">{t("La revue","The magazine")}</p><h2 className="font-display text-[clamp(2.1rem,4.3vw,3.8rem)] leading-[1.05] tracking-tight">{t("Parce que l’homme est pluriel.","Because men contain multitudes.")}</h2></div>
-              <div className="self-end space-y-4 text-sm leading-relaxed text-ink/75 sm:text-base"><p>{t("Apollo est un magazine indépendant consacré au lifestyle masculin. À la croisée de la mode, de la société et de la culture, il défend un regard ouvert sur les hommes d’aujourd’hui.","Apollo is an independent men's lifestyle magazine. At the intersection of fashion, society and culture, it embraces an open perspective on men today.")}</p><p>{t("Un espace pour la curiosité, les différences et la liberté d’expression.","A space for curiosity, difference and freedom of expression.")}</p></div>
+              <div className="self-end space-y-4 text-sm leading-relaxed text-ink/75 sm:text-base"><p>{t("Apollo est un magazine indépendant consacré au lifestyle masculin. À la croisée de la mode, de la société et de la culture, il défend un regard ouvert sur les hommes d’aujourd’hui.","Apollo is an independent men's lifestyle magazine. At the intersection of fashion, society and culture, it embraces an open perspective on men today.")}</p><p>{t("Qu’est-ce qui fait le goût d’un homme ? Dans Une Affaire de Goûts, le n°41, la question passe par les vêtements que l’on choisit et les codes que l’on détourne. Avec Performance et S’aimer encore, elle touche aussi au corps et à l’intime.","What shapes a man’s taste? In issue 41, A Matter of Taste, the question starts with the clothes we choose and the rules we bend. Performance and S’aimer encore take the conversation into the more intimate territory of how we see our bodies.")}</p><p>{t("Dans Bold, le n°42, Louis Peres porte son chapeau si bas que ses yeux disparaissent. Que reste-t-il du portrait quand on retire le regard ? C’est aussi par la photographie qu’Apollo explore la mode masculine et les façons d’être un homme aujourd’hui.","On the cover of Bold, issue 42, Louis Peres wears his hat so low that his eyes disappear. What happens to a portrait when we lose the sitter’s gaze? Photography is one way Apollo explores menswear and what it means to be a man today.")}</p></div>
             </motion.div>
             <div className="mt-12 grid gap-8 border-t border-ink/15 pt-8 sm:grid-cols-3">
               {[[t("Mode","Fashion"),t("Le vestiaire comme moyen d’expression.","Clothing as a means of self-expression.")],[t("Société","Society"),t("Des identités et des regards au pluriel.","A multiplicity of identities and perspectives.")],[t("Culture","Culture"),t("La création, les idées et l’art de vivre.","Creativity, ideas and the art of living.")]].map(([label,copy])=><article key={label}><h3 className="font-display text-xl">{label}</h3><p className="mt-3 text-sm text-ink/65">{copy}</p></article>)}
@@ -139,7 +144,7 @@ export default function EditorialHome({ lang }: { lang: Lang }) {
         </section>
         <section id="suivre" className="mx-auto flex max-w-6xl scroll-mt-24 flex-col items-start justify-between gap-8 px-6 py-16 sm:px-8 lg:flex-row lg:items-end lg:px-10">
           <div><p className="mb-3 text-[10px] uppercase tracking-widest text-gold">{t("Suivre Apollo","Follow Apollo")}</p><h2 className="max-w-lg font-display text-3xl leading-tight sm:text-4xl">{t("Ne manquez aucun numéro.","Never miss an issue.")}</h2><p className="mt-4 text-sm text-bone/65">{t("Les nouvelles parutions et les coulisses sur Instagram.","New issues and behind the scenes on Instagram.")}</p></div>
-          <a href={instagram} target="_blank" rel="noopener noreferrer" style={theme(latestIssue)} className="apollo-cta"><Instagram size={18}/> @apollo_magazine <ArrowUpRight size={16}/></a>
+          <div><a href={instagram} target="_blank" rel="noopener noreferrer" style={theme(latestIssue)} className="apollo-cta"><Instagram size={18}/> @apollo_magazine <ArrowUpRight size={16}/></a>{links(socials)}</div>
         </section>
       </main>
       <footer className="border-t border-bone/10 px-6 py-6 text-xs text-bone/55 sm:px-10"><div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4"><span>© {new Date().getFullYear()} Apollo Magazine</span><a href="#top" className="uppercase tracking-wider hover:text-bone">{t("Retour en haut","Back to top")} ↑</a></div></footer>
@@ -151,8 +156,8 @@ export default function EditorialHome({ lang }: { lang: Lang }) {
           <div className="self-center"><p className="text-xs uppercase tracking-widest text-[var(--issue-accent)]">N° {selected.number} · {season(selected)}</p><h2 className="mt-4 font-display text-3xl leading-tight">{title(selected)}</h2>{(fr?selected.summary:selected.summaryEn)&&<p className="mt-4 text-sm text-bone/70">{fr?selected.summary:selected.summaryEn}</p>}
             {selected.purchaseUrl&&<a href={selected.purchaseUrl} target="_blank" rel="noopener noreferrer" className="apollo-cta mt-6">{t("Trouver le numéro","Find the issue")} <ArrowUpRight size={16}/></a>}
             {selected.coverReference&&<a href={selected.coverReference} target="_blank" rel="noopener noreferrer" className="mt-5 block text-xs text-bone/60 underline underline-offset-4">{t("Crédits et couverture","Cover and credits")}</a>}
-            {!selected.purchaseUrl&&<p className="mt-5 text-sm text-bone/65">{t("Pour connaître la disponibilité de cette édition, contactez Apollo sur Instagram.","For availability of this edition, contact Apollo on Instagram.")}</p>}
-            {!selected.purchaseUrl&&<a href={instagram} target="_blank" rel="noopener noreferrer" className="apollo-cta mt-4">{t("Contacter Apollo","Contact Apollo")}<ArrowUpRight size={16}/></a>}
+            <p className="mt-5 text-sm text-bone/70">{t("Cherchez le n°","Look for issue ")}{selected.number}{t(" dans les archives numériques selon les éditions disponibles."," in the digital archives, subject to availability.")}</p>
+            {links(digital)}
           </div>
         </div>}
       </dialog>
