@@ -105,7 +105,7 @@ export default function EditorialHome({ lang }: { lang: Lang }) {
 
         <div aria-hidden className="flex overflow-hidden border-y border-bone/10 py-3.5 text-[11px] font-bold uppercase tracking-[0.22em] text-bone/35">
           <div className="flex w-max shrink-0 animate-marquee whitespace-nowrap">
-            {Array.from({length:8},(_,i)=><span key={i} className="flex items-center gap-7 pr-7">{t("Parce que l’homme est pluriel","Because men contain multitudes")}<span className="block h-[1em] w-[1em] shrink-0 bg-gold text-[18px]" style={{ WebkitMask: keysMask, mask: keysMask, clipPath: "polygon(0 0,100% 0,100% 86%,85% 100%,15% 100%,0 86%)" }} /></span>)}
+            {Array.from({length:8},(_,i)=><span key={i} className="flex items-center gap-7 pr-7">{t("Parce que l’homme est pluriel","Because men contain multitudes")}<span className="block h-[1em] w-[1em] shrink-0 bg-white text-[18px]" style={{ WebkitMask: keysMask, mask: keysMask, clipPath: "polygon(0 0,100% 0,100% 86%,85% 100%,15% 100%,0 86%)" }} /></span>)}
           </div>
         </div>
 
