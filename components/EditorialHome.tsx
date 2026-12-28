@@ -27,8 +27,8 @@ function Cover({ issue, lang, hero = false }: { issue: Issue; lang: Lang; hero?:
   return (
     <div className="apollo-cover relative aspect-[0.79] w-full overflow-hidden">
       {remote ? <Image src={issue.coverHighRes!} alt={alt} fill unoptimized priority={hero} onError={() => setRemoteFailed(true)} className="object-contain" />
-      : issue.number === 41 ? <Image src={issue.coverImage} alt={alt} width={732} height={856} unoptimized priority={hero} className="absolute left-[-38%] top-[-41%] h-auto w-[158%] max-w-none" />
-      : <Image src={issue.coverImage} alt={alt} fill unoptimized priority={hero} className={issue.number===42?"object-contain":"scale-[1.10] object-cover object-center"} />}
+      : issue.number === 41 ? <Image src={issue.coverImage} alt={alt} width={732} height={856} unoptimized priority={hero} className="absolute left-[-36%] top-[-38%] h-auto w-[151%] max-w-none" style={{clipPath:"polygon(32.3% 27.3%,89.5% 32.5%,82% 93.6%,24.7% 88.4%)"}} />
+      : <Image src={issue.coverImage} alt={alt} fill unoptimized priority={hero} className={issue.number===42?"object-contain":issue.number===40?"object-cover object-center":"scale-[1.10] object-cover object-center"} />}
     </div>
   );
 }
@@ -47,7 +47,7 @@ export default function EditorialHome({ lang }: { lang: Lang }) {
   const digital = [["PressReader","https://www.pressreader.com/fr/magazines/m/apollo-magazine-switzerland"],["Cafeyn","https://www.cafeyn.co/fr/magazines/apollo-magazine"]];
   const subscribe = "https://www.a2presse.fr/abonnement-magazine-apollo-magazine.html";
   const socials = [["YouTube","https://www.youtube.com/@apollo_magazine"],["TikTok","https://www.tiktok.com/@apollo_magazine"],["Pinterest","https://www.pinterest.com/apollomagazine_"],["X","https://x.com/apollo_magazine"],["Linktree","https://linktr.ee/apollo_magazine"]];
-  const links = (items:string[][]) => <div className="mt-4 flex flex-wrap gap-x-5 gap-y-3 text-xs text-bone/80">{items.map(([name,url])=><a key={url} href={url} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 hover:text-bone">{name} ↗</a>)}</div>;
+  const links = (items:string[][], heroLinks=false) => <div className="mt-4 flex flex-wrap gap-x-5 gap-y-3 text-xs text-bone/80">{items.map(([name,url])=><a key={url} href={url} target="_blank" rel="noopener noreferrer" className={`underline underline-offset-4 transition-colors ${heroLinks?"hover:text-[#57C7F4] focus-visible:text-[#57C7F4]":"hover:text-bone"}`}>{name} ↗</a>)}</div>;
   const nav = [{href:"#numero",label:t("Le numéro","Latest issue")},{href:"#archives",label:t("Archives","Archive")},{href:"#revue",label:t("La revue","The magazine")},{href:"#suivre",label:t("Suivre","Follow")}];
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 26);
@@ -72,7 +72,7 @@ export default function EditorialHome({ lang }: { lang: Lang }) {
           </nav>
           <div className="flex items-center gap-4">
             <div className="flex items-center gap-2 text-[11px] font-semibold"><Link href="/" hrefLang="fr" aria-current={fr?"page":undefined} className={fr?"text-bone":"text-bone/45 hover:text-bone"}>FR</Link><span className="text-bone/25">/</span><Link href="/en" hrefLang="en" aria-current={!fr?"page":undefined} className={!fr?"text-bone":"text-bone/45 hover:text-bone"}>EN</Link></div>
-            <a href="#numero" className="hidden whitespace-nowrap rounded-full bg-bone px-5 py-2.5 text-[10px] font-bold uppercase tracking-wider text-ink transition hover:-translate-y-0.5 hover:bg-gold lg:block">N° {latestIssue.number}</a>
+            <a href={latestIssue.purchaseUrl} target="_blank" rel="noopener noreferrer" aria-label={`${t("Acheter le n°","Buy issue ")}${latestIssue.number}`} className="hidden whitespace-nowrap rounded-full bg-bone px-5 py-2.5 text-[10px] font-bold uppercase tracking-wider text-ink transition hover:-translate-y-0.5 hover:bg-gold lg:block">N° {latestIssue.number}</a>
             <button type="button" onClick={()=>setMenu(v=>!v)} aria-label={menu?t("Fermer le menu","Close menu"):t("Ouvrir le menu","Open menu")} aria-expanded={menu} className="p-1 text-bone lg:hidden">{menu?<X size={23}/>:<Menu size={23}/>}</button>
           </div>
         </div>
@@ -91,7 +91,7 @@ export default function EditorialHome({ lang }: { lang: Lang }) {
                 {latestIssue.purchaseUrl&&<a href={latestIssue.purchaseUrl} target="_blank" rel="noopener noreferrer" className="apollo-cta apollo-cta-primary">{t("Acheter le magazine","Buy in print")} <ArrowUpRight size={16}/></a>}
                 <a href="#archives" className="apollo-cta">{t("Voir les archives","View archive")} <ArrowDown size={16}/></a>
               </div>
-              {links([[t("S’abonner","Subscribe"),subscribe],...digital])}
+              {links([[t("S’abonner","Subscribe"),subscribe],...digital],true)}
             </motion.div>
             <motion.div initial={reduced?false:{opacity:0,y:18}} animate={{opacity:1,y:0}} transition={{duration:.65}} className="order-1 relative mx-auto w-[min(74%,250px)] sm:w-[290px] lg:order-2 lg:w-[min(100%,315px)]">
               <div className="pointer-events-none absolute -inset-x-14 top-[17%] h-[68%] rotate-[-10deg] rounded-[50%] bg-[var(--issue-accent)] opacity-[0.13] blur-2xl"/>
@@ -143,7 +143,11 @@ export default function EditorialHome({ lang }: { lang: Lang }) {
           </div>
         </section>
         <section id="suivre" className="mx-auto flex max-w-6xl scroll-mt-24 flex-col items-start justify-between gap-8 px-6 py-16 sm:px-8 lg:flex-row lg:items-end lg:px-10">
-          <div><p className="mb-3 text-[10px] uppercase tracking-widest text-gold">{t("Suivre Apollo","Follow Apollo")}</p><h2 className="max-w-lg font-display text-3xl leading-tight sm:text-4xl">{t("Ne manquez aucun numéro.","Never miss an issue.")}</h2><p className="mt-4 text-sm text-bone/65">{t("Les nouvelles parutions et les coulisses sur Instagram.","New issues and behind the scenes on Instagram.")}</p></div>
+          <div><p className="mb-3 text-[10px] uppercase tracking-widest text-gold">{t("Suivre Apollo","Follow Apollo")}</p><h2 className="max-w-lg font-display text-3xl leading-tight sm:text-4xl">{t("Ne manquez aucun numéro.","Never miss an issue.")}</h2><p className="mt-4 text-sm text-bone/65">{t("Les nouvelles parutions et les coulisses sur Instagram.","New issues and behind the scenes on Instagram.")}</p>
+            <div style={theme(latestIssue)} className="mt-6 flex flex-wrap items-center gap-5">
+              <a href={subscribe} target="_blank" rel="noopener noreferrer" className="apollo-cta apollo-cta-primary">{t("S’abonner à Apollo Magazine","Subscribe to Apollo Magazine")} <ArrowUpRight size={16}/></a>
+              {latestIssue.purchaseUrl && <a href={latestIssue.purchaseUrl} target="_blank" rel="noopener noreferrer" className="text-xs underline underline-offset-4 hover:text-[#57C7F4]">{t("Acheter le n°","Buy issue ")}{latestIssue.number} ↗</a>}
+            </div></div>
           <div><a href={instagram} target="_blank" rel="noopener noreferrer" style={theme(latestIssue)} className="apollo-cta"><Instagram size={18}/> @apollo_magazine <ArrowUpRight size={16}/></a>{links(socials)}</div>
         </section>
       </main>
