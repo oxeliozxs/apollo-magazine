@@ -63,7 +63,7 @@ export default function EditorialHome({ lang }: { lang: Lang }) {
     if (selected && dialog.current && !dialog.current.open) dialog.current.showModal();
   }, [selected]);
   const closeIssue = () => { dialog.current?.close(); setSelected(null); };
-  const reveal = reduced ? {} : {initial:{opacity:0,y:26},whileInView:{opacity:1,y:0},viewport:{once:true,amount:0.14},transition:{duration:0.62,ease:[0.16,1,0.3,1] as [number,number,number,number]}};
+  const reveal = reduced ? {} : {initial:{y:16},whileInView:{y:0},viewport:{once:true,amount:0.14},transition:{duration:0.62,ease:[0.16,1,0.3,1] as [number,number,number,number]}};
 
   return (
     <div lang={lang} id="top" className="bg-ink text-bone">
@@ -85,8 +85,8 @@ export default function EditorialHome({ lang }: { lang: Lang }) {
       <main>
         <section id="numero" className="relative overflow-hidden px-6 pb-11 pt-28 sm:px-10 sm:pt-28 lg:pb-14 lg:pt-28" style={theme(latestIssue)}>
           <div className="pointer-events-none absolute right-0 top-0 h-full w-[62%] opacity-35" style={{background:"radial-gradient(ellipse at 68% 53%, var(--issue-accent), transparent 62%)"}}/>
-          <div className="relative mx-auto grid max-w-6xl items-center gap-9 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
-            <motion.div {...reveal} className="order-2 max-w-xl lg:order-1">
+          <div className="relative mx-auto grid max-w-6xl grid-cols-1 items-center gap-9 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
+            <div className="order-2 min-w-0 max-w-xl lg:order-1">
               <p className="mb-5 text-[10px] font-bold uppercase tracking-[0.25em] text-[var(--issue-accent)]">{t("En kiosque","New issue")} · {season(latestIssue)}</p>
               <h1 className="font-display text-[clamp(2.6rem,5.3vw,4.9rem)] leading-[0.99] tracking-tight">N° {latestIssue.number}<span className="mt-2 block text-[clamp(1.7rem,3.8vw,3.4rem)] text-bone/85">{title(latestIssue)}</span></h1>
               <p className="mt-5 max-w-md text-sm leading-relaxed text-bone/75 sm:text-base">{fr?latestIssue.summary:latestIssue.summaryEn}</p>
@@ -95,8 +95,8 @@ export default function EditorialHome({ lang }: { lang: Lang }) {
                 <a href="#archives" className="apollo-cta">{t("Voir les archives","View archive")} <ArrowDown size={16}/></a>
               </div>
               {links([[t("S’abonner","Subscribe"),subscribe],...digital],true)}
-            </motion.div>
-            <motion.div initial={reduced?false:{opacity:0,y:18}} animate={{opacity:1,y:0}} transition={{duration:.65}} className="order-1 relative mx-auto w-[min(74%,250px)] sm:w-[290px] lg:order-2 lg:w-[min(100%,315px)]">
+            </div>
+            <motion.div initial={reduced?false:{y:12}} animate={{y:0}} transition={{duration:.65}} className="order-1 relative mx-auto w-[min(74%,250px)] sm:w-[290px] lg:order-2 lg:w-[min(100%,315px)]">
               <div className="pointer-events-none absolute -inset-x-14 top-[17%] h-[68%] rotate-[-10deg] rounded-[50%] bg-[var(--issue-accent)] opacity-[0.13] blur-2xl"/>
               <div className="relative drop-shadow-[0_23px_26px_rgba(0,0,0,.4)] transition-transform duration-500 hover:-translate-y-2"><Cover issue={latestIssue} lang={lang} hero/></div>
             </motion.div>
